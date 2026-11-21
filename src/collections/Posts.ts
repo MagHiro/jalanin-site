@@ -1,0 +1,13 @@
+import { slugField, type CollectionConfig } from 'payload'
+
+export const Posts: CollectionConfig = {
+  slug: 'posts',
+  access: { read: () => true },
+  admin: { useAsTitle: 'title' },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    slugField(),
+    { name: 'content', type: 'richText', required: true },
+    { name: 'categories', type: 'relationship', relationTo: 'categories', hasMany: true },
+  ],
+}

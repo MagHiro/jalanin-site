@@ -1,0 +1,74 @@
+import config from '@payload-config'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+import { SiteHeader } from '../../site-chrome'
+import { GrowthStoryMotion } from '../../growth-story-motion'
+import '../../posts.css'
+import './article.css'
+
+const getPost = cache(async (slug: string) => {
+  const payload = await getPayload({ config })
+  const { docs: [post] } = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false })
+  return post ?? notFound()
+})
+
+type Props = { params: Promise<{ slug: string }> }
+
+function articleText(node: unknown): string {
+  if (!node || typeof node !== 'object') return ''
+  if ('text' in node && typeof node.text === 'string') return node.text
+  return 'children' in node && Array.isArray(node.children) ? node.children.map(articleText).join(' ') : ''
+}
+
+export async function generateMetadata({ params }: Props) {
+  const post = await getPost((await params).slug)
+  const title = post.meta?.title || post.title
+  const description = post.meta?.description
+  return { title, description, openGraph: { type: 'article' as const, title, description, publishedTime: post.createdAt } }
+}
+
+export default async function PostPage({ params }: Props) {
+  const post = await getPost((await params).slug)
+  const image = post.meta?.image
+  const categories = (post.categories ?? []).flatMap((category) => category && typeof category === 'object' ? [category] : [])
+  const words = Array.from(new Intl.Segmenter('en', { granularity: 'word' }).segment(articleText(post.content.root))).filter((part) => part.isWordLike).length
+  const minutes = Math.max(1, Math.ceil(words / 220))
+  const payload = await getPayload({ config })
+  const { docs: morePosts } = await payload.find({
+    collection: 'posts', where: { id: { not_equals: post.id }, ...(categories.length ? { or: categories.map(({ id }) => ({ categories: { contains: id } })) } : {}) },
+    sort: ['-createdAt', '-id'], limit: 2, depth: 0, overrideAccess: false,
+    select: { slug: true, title: true },
+  })
+  return <div className="site-frame">
+    <SiteHeader />
+    <main className="article-page">
+      <article className="article-layout">
+        <header className="article-masthead">
+          <div className="article-meta">
+            <Link href="/posts"><span aria-hidden="true">←</span> All posts</Link>
+            <div><time dateTime={post.createdAt}>{new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.createdAt))}</time>
+              {words > 0 && <span>{minutes} min read</span>}
+            </div>
+          </div>
+          {categories.length > 0 && <ul className="article-topics" aria-label="Categories">{categories.map(({ id, title, slug }) => <li key={id}><Link href={`/posts?category=${encodeURIComponent(slug)}`}>{title}</Link></li>)}</ul>}
+          <h1>{post.title}</h1>
+          {post.meta?.description && <p className="article-deck">{post.meta.description}</p>}
+        </header>
+        {typeof image === 'object' && image?.url && <figure className="article-cover">
+          <img src={image.url} alt={image.alt ?? ''} width={image.width ?? undefined} height={image.height ?? undefined} fetchPriority="high" />
+        </figure>}
+        <div className="article-prose"><RichText data={post.content} /></div>
+      </article>
+      {morePosts.length > 0 && <GrowthStoryMotion className="article-more">
+        <h2>{categories.length ? 'Related posts' : 'More to read'}</h2>
+        <ul>{morePosts.map((item) => <li key={item.id} data-story-reveal="copy">
+          <Link href={`/posts/${encodeURIComponent(item.slug)}`}><span>{item.title}</span><ArrowUpRightIcon width={16} height={16} aria-hidden="true" /></Link>
+        </li>)}</ul>
+      </GrowthStoryMotion>}
+    </main>
+  </div>
+}
+import { ArrowUpRightIcon } from '@heroicons/react/20/solid'

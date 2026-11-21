@@ -1,0 +1,78 @@
+import config from '@payload-config'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+import type {} from '../../../../payload-types'
+import { HeroSection, SiteHeader } from '../site-chrome'
+import { HomeFloatingHeader } from '../home-floating-header'
+import { ValuesSection } from '../values-section'
+import { FeatureCardsSection } from '../feature-cards'
+import { GrowthStorySection } from '../growth-story'
+import { LatestPostsSection } from '../post-feed'
+import { FormEmbed } from '../form-embed'
+
+type Props = { params: Promise<{ slug: string }> }
+
+const getPage = cache(async (slug: string) => {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 1,
+    overrideAccess: false,
+  })
+  return docs[0] ?? notFound()
+})
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const page = await getPage((await params).slug)
+  return {
+    title: page.meta?.title || page.slug,
+    description: page.meta?.description,
+  }
+}
+
+export default async function PublicPage({ params }: Props) {
+  const page = await getPage((await params).slug)
+
+  return (
+    <div className={`site-frame${page.layout?.[0]?.blockType === 'hero' ? ' site-frame-hero' : ''}`}>
+    {page.slug !== 'home' && <SiteHeader />}
+    <main>
+      <div className={page.layout?.[0]?.blockType === 'hero' ? 'site-first-screen' : undefined}>
+        {page.slug === 'home' && <SiteHeader home />}
+        {page.layout?.[0]?.blockType === 'hero' && (
+          <div id="section-0"><HeroSection block={page.layout[0]} home={page.slug === 'home'} /></div>
+        )}
+      </div>
+      {page.slug === 'home' && page.layout?.[0]?.blockType === 'hero' && (
+        <HomeFloatingHeader><SiteHeader /></HomeFloatingHeader>
+      )}
+      {page.layout?.map((block, index) => {
+        if (index === 0 && block.blockType === 'hero') return null
+        const key = block.id ?? index
+        return (
+          <div key={key} id={`section-${index}`} className={block.blockType === 'richText' || block.blockType === 'image' ? 'site-content-block' : undefined}>
+            {block.blockType === 'hero' ? <HeroSection block={block} home={page.slug === 'home'} /> :
+              block.blockType === 'featureCards' ? <FeatureCardsSection block={block} /> :
+              block.blockType === 'growthStory' ? <GrowthStorySection block={block} /> :
+              block.blockType === 'latestPosts' ? <LatestPostsSection heading={block.heading} /> :
+              block.blockType === 'values' ? <ValuesSection block={block} /> :
+              block.blockType === 'formEmbed' ? <FormEmbed block={block} primary={index === 0} /> :
+              block.blockType === 'richText' ? <RichText data={block.content} /> :
+              typeof block.image === 'object' && block.image?.url && (
+                <figure>
+                  <img src={block.image.url} alt={block.image.alt ?? ''} style={{ maxWidth: '100%', height: 'auto' }} />
+                  {block.caption && <figcaption>{block.caption}</figcaption>}
+                </figure>
+              )}
+          </div>
+        )
+      })}
+    </main>
+    </div>
+  )
+}
