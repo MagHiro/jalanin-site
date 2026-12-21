@@ -20,6 +20,7 @@ import * as migration_20261121_061316_form_embed from './20261121_061316_form_em
 import * as migration_20261121_090532_submission_receipt from './20261121_090532_submission_receipt';
 import * as migration_20261221_011048_uat_editorial_updates from './20261221_011048_uat_editorial_updates';
 import * as migration_20261221_011047_uat_public_content from './20261221_011047_uat_public_content';
+import * as migration_20261221_011049_hold_proposed_services_copy from './20261221_011049_hold_proposed_services_copy';
 
 export const migrations = [
   {
@@ -128,4 +129,5 @@ export const migrations = [
     name: '20261221_011047_uat_public_content'
   },
   { ...migration_20261221_011048_uat_editorial_updates, name: '20261221_011048_uat_editorial_updates' },
+  { ...migration_20261221_011049_hold_proposed_services_copy, name: '20261221_011049_hold_proposed_services_copy' },
 ];

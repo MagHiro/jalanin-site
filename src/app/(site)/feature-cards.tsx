@@ -53,7 +53,6 @@ export function FeatureCardsSection({ block, services }: { block: FeatureCardsBl
             )
           })}
         </ul>
-        {services && <p className="feature-cards-note">Jalanin is not a migration or immigration adviser. We refer you to licensed professionals.</p>}
         {sharedLink && <div className="feature-cards-cta">{introLink}</div>}
       </div>
     </FeatureCardsMotion>
