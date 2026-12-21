@@ -37,18 +37,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PublicPage({ params }: Props) {
   const page = await getPage((await params).slug)
+  const home = page.slug === 'home'
+  const contact = page.slug === 'contact-us'
+  const servicesIndex = home ? page.layout?.findIndex((block) => block.blockType === 'featureCards') : -1
+  const contactIndex = contact ? page.layout?.findIndex((block) => block.blockType === 'formEmbed') : -1
 
   return (
     <div className={`site-frame${page.layout?.[0]?.blockType === 'hero' ? ' site-frame-hero' : ''}`}>
-    {page.slug !== 'home' && <SiteHeader />}
+    {!home && <SiteHeader />}
     <main>
       <div className={page.layout?.[0]?.blockType === 'hero' ? 'site-first-screen' : undefined}>
-        {page.slug === 'home' && <SiteHeader home />}
+        {home && <SiteHeader home />}
         {page.layout?.[0]?.blockType === 'hero' && (
-          <div id="section-0"><HeroSection block={page.layout[0]} home={page.slug === 'home'} /></div>
+          <div id="section-0"><HeroSection block={page.layout[0]} home={home} /></div>
         )}
       </div>
-      {page.slug === 'home' && page.layout?.[0]?.blockType === 'hero' && (
+      {home && page.layout?.[0]?.blockType === 'hero' && (
         <HomeFloatingHeader><SiteHeader /></HomeFloatingHeader>
       )}
       {page.layout?.map((block, index) => {
@@ -56,12 +60,14 @@ export default async function PublicPage({ params }: Props) {
         const key = block.id ?? index
         return (
           <div key={key} id={`section-${index}`} className={block.blockType === 'richText' || block.blockType === 'image' ? 'site-content-block' : undefined}>
-            {block.blockType === 'hero' ? <HeroSection block={block} home={page.slug === 'home'} /> :
-              block.blockType === 'featureCards' ? <FeatureCardsSection block={block} /> :
+            {index === servicesIndex && <div id="services" />}
+            {index === contactIndex && <div id="contact" />}
+            {block.blockType === 'hero' ? <HeroSection block={block} home={home} /> :
+              block.blockType === 'featureCards' ? <FeatureCardsSection block={block} services={index === servicesIndex} /> :
               block.blockType === 'growthStory' ? <GrowthStorySection block={block} /> :
               block.blockType === 'latestPosts' ? <LatestPostsSection heading={block.heading} /> :
               block.blockType === 'values' ? <ValuesSection block={block} /> :
-              block.blockType === 'formEmbed' ? <FormEmbed block={block} primary={index === 0} /> :
+              block.blockType === 'formEmbed' ? <FormEmbed block={block} primary={index === 0} contact={contact} /> :
               block.blockType === 'richText' ? <RichText data={block.content} /> :
               typeof block.image === 'object' && block.image?.url && (
                 <figure>

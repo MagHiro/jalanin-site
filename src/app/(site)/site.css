@@ -5,6 +5,9 @@
 .feature-cards { background: linear-gradient(#edf5ff, #f9fbff 70%); padding: clamp(64px, 8vw, 128px) var(--gutter) clamp(48px, 6vw, 88px); }
 .feature-cards-inner { max-width: var(--content-max); margin-inline: auto; }
 .site-content-block { max-width: var(--content-max); margin-inline: var(--gutter); }
+.site-legal { max-width: 74ch; margin-inline: auto; padding: clamp(32px, 5vw, 76px) var(--gutter); line-height: 1.65; }
+.site-legal h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.08; }
+.site-legal a { color: #173e85; }
 .feature-cards-intro { display: grid; justify-items: start; }
 .feature-cards-badge { border-radius: 6px; background: #d7e8ff; padding: 6px 11px; font-size: 13px; font-weight: 750; }
 .feature-cards h2 { max-width: 22ch; margin: 0; font-size: clamp(34px, 5vw, 76px); line-height: 1.02; letter-spacing: -.06em; font-weight: 850; }
@@ -34,6 +37,12 @@
 }
 .feature-card h3 { margin: 16px 0 8px; font-size: clamp(21px, 1.85vw, 30px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .feature-card p { max-width: 38ch; margin: 0; color: var(--copy); line-height: 1.5; }
+.feature-cards-grid-services > :first-child { --tile: #142755; --wash: #2858ab; --copy: #dce8ff; color: #fff; }
+.feature-cards-grid-services > :last-child { --tile: #cee1ff; --wash: #b1ceff; }
+.feature-cards-note { margin: 20px 0 0; color: #364c73; font-size: .875rem; }
+@media (min-width: 901px) {
+  .feature-cards-grid-services > :is(:first-child, :last-child) { grid-column: span 2; }
+}
 .feature-cards-link { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 13px; font-weight: 750; }
 .feature-cards-intro .feature-cards-link { text-transform: uppercase; letter-spacing: .04em; }
 .feature-cards-cta { display: flex; justify-content: center; margin-top: clamp(24px, 4vw, 48px); }
@@ -53,11 +62,11 @@
 .site-header-inner { background: #f5f9ff; border-bottom: 1px solid var(--line); }
 .site-header.site-header-inner { padding-block: 16px; }
 .site-header-inner nav { gap: clamp(12px, 3vw, 42px); }
-.site-frame .site-header-inner { position: sticky; top: 12px; z-index: 20; margin: 12px var(--gutter) 0; padding: clamp(10px, 1.1vw, 17px) clamp(14px, 2.4vw, 34px); border: 0; border-radius: 26px; background: rgb(245 249 255 / 90%); box-shadow: 0 10px 36px rgb(20 39 85 / 12%), 0 2px 5px rgb(20 39 85 / 5%); backdrop-filter: blur(20px) saturate(145%); }
+.site-frame .site-header-inner { position: sticky; top: 12px; z-index: 20; margin: 12px var(--gutter) 0; padding: clamp(10px, 1.1vw, 17px) clamp(14px, 2.4vw, 34px); border: 0; border-radius: 26px; background: rgb(245 249 255 / 97%); box-shadow: 0 10px 36px rgb(20 39 85 / 12%), 0 2px 5px rgb(20 39 85 / 5%); backdrop-filter: blur(20px) saturate(145%); }
 .home-floating-header { position: sticky; top: 12px; z-index: 20; height: 0; }
 .home-floating-header .site-header-inner { position: relative; top: auto; margin-top: 0; }
 @media (max-width: 800px) { .site-frame .site-header-inner, .home-floating-header { top: 6px; } .home-floating-header .site-header-inner { top: auto; } .site-frame .site-header-inner { row-gap: 8px; } .site-frame .site-header-inner nav { gap: 8px 16px; } }
-[id^='section-'], #page-end { scroll-margin-top: 128px; }
+[id^='section-'], #services, #contact, #page-end, .site-frame :is(h1, h2, h3, a, input, select, button) { scroll-margin-top: var(--site-header-offset, 160px); }
 .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding-block: 27px; font-size: 13px; }
 .site-logo { justify-self: start; }
 .site-logo img { display: block; width: clamp(90px, 10cqw, 132px); height: auto; }
@@ -119,6 +128,8 @@
 }
 .site-hero-second { display: block; margin-top: .08em; text-wrap: balance; overflow-wrap: break-word; }
 .site-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 170px)); justify-content: center; gap: clamp(8px, 2cqw, 18px); margin-top: clamp(24px, 5svh, 64px); }
+.site-hero-actions-single { grid-template-columns: minmax(0, 170px); }
+.site-hero-actions > a { text-transform: none; letter-spacing: 0; }
 .site-hero-actions > a { min-width: 0; min-height: 47px; justify-content: center; padding-inline: 8px; text-align: center; }
 .site-hero .site-pill-primary { background: #245bc5; border-color: transparent; color: #fff; }
 .site-pill, .site-circle { transition: background-color 160ms ease; }

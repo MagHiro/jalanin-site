@@ -12,6 +12,10 @@
 .embedded-form label span { font-weight: 400; color: #50648a; }
 .embedded-form :is(input,textarea,select) { display: block; box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #b9cbe6; border-radius: 12px; background: #f5f9ff; color: #142755; font: inherit; }
 .embedded-form textarea { resize: vertical; }
+.form-privacy { display: flex; align-items: start; gap: 12px; margin-top: 20px; font-size: .9rem; }
+.form-privacy input { flex: none; width: 18px; height: 18px; min-height: 0; padding: 0; margin: 2px 0 0; accent-color: #1c438f; }
+.form-privacy label { margin: 0; font-weight: 500; }
+.form-privacy a { color: inherit; }
 .form-turnstile { margin-top: 22px; }
 .form-turnstile p { margin-bottom: 0; }
 .embedded-form[aria-busy='false'] button:disabled { opacity: .72; cursor: not-allowed; }

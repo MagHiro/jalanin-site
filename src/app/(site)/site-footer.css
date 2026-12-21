@@ -10,6 +10,8 @@
 .site-footer-cta svg { flex: none; }
 .site-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-footer-cta:focus-visible { outline-color: #f5f9ff !important; }
-.site-footer-base { padding-block: 18px; }
+.site-footer-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-block: 18px; }
 .site-footer-copyright { color: #40577e; font-size: .875rem; }
 @media (max-width: 760px) { .site-footer-grid { grid-template-columns: 1fr; } }
+.site-footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .875rem; }
+.site-footer-legal a { color: inherit; text-underline-offset: 4px; }

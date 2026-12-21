@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { getPosts, PostCards } from '../post-feed'
 import { SiteHeader } from '../site-chrome'
 
-export const metadata = { title: 'Posts' }
+export const metadata = { title: 'The Jalanin Journal' }
 
 export default async function PostsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { page, category, q, period: rawPeriod, sort: rawSort } = await searchParams
@@ -30,7 +30,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
       <div className="post-masthead">
         <form key={JSON.stringify(filters)} className="post-filters post-inner" action="/posts" method="get">
           <div className="post-masthead-top">
-          <h1>The Jalanin journal<span aria-hidden="true">.</span></h1>
+          <h1>The Jalanin Journal<span aria-hidden="true">.</span></h1>
           <div className="post-masthead-search" role="search" aria-label="Find posts">
           <label className="post-filter-search">Search posts
             <span className="post-search-input">
@@ -67,7 +67,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
           <span>{totalDocs} {totalDocs === 1 ? 'post' : 'posts'}{query && <> matching <strong>“{query}”</strong></>}</span>
           {changed && <Link href="/posts">Reset all</Link>}
         </div>
-      {!docs.length && filtered ? <p className="post-empty">No posts match. Try a different keyword or broaden your filters.</p> : <PostCards posts={docs} lead={current === 1 && !changed} />}
+      {!docs.length ? <p className="post-empty">No posts match. Try a different keyword or broaden your filters.</p> : <PostCards posts={docs} lead={current === 1 && !changed} />}
       {(hasPrevPage || hasNextPage) && <nav className="post-pagination" aria-label="Posts pages">
         {hasPrevPage && <Link href={pageHref(Math.max(1, Math.min(current - 1, totalPages)))}>Previous page</Link>}
         {hasNextPage && <Link href={pageHref(current + 1)}>Next page</Link>}

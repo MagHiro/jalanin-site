@@ -9,9 +9,11 @@
 .values-choices button:hover { background: #cbdfff; }
 .values-choices button[aria-pressed='true'] { background: #142755; color: white; }
 .values-choices button:focus-visible { outline: 2px solid #245bc5; outline-offset: 3px; }
-.values-stage { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: #142755; color: #fff; }
+.values-stage { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); min-height: 320px; overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: #142755; color: #fff; }
 .values-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; align-self: stretch; }
 .values-caption { align-self: center; padding: clamp(24px, 4vw, 68px); }
 .values-caption h3 { margin: 0 0 12px; font-size: clamp(30px, 3.6vw, 56px); line-height: 1; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .values-caption p { color: #dce8ff; }
-@media (max-width: 760px) { .values-stage { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .values-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: calc((100vw - 2 * var(--gutter)) * .625 + 185px); }
+}

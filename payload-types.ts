@@ -171,6 +171,7 @@ export interface Post {
    */
   generateSlug?: boolean | null;
   slug: string;
+  publishedAt?: string | null;
   content: {
     root: {
       type: string;
@@ -197,6 +198,7 @@ export interface Post {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -342,7 +344,7 @@ export interface FeatureCardsBlock {
     href: string;
   };
   cards: {
-    icon: 'donation' | 'support' | 'volunteer';
+    icon: 'donation' | 'support' | 'volunteer' | 'briefcase' | 'calendar' | 'graduation' | 'passport';
     iconImage?: (number | null) | Media;
     title: string;
     description: string;
@@ -719,6 +721,7 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  publishedAt?: T;
   content?: T;
   categories?: T;
   meta?:
@@ -730,6 +733,7 @@ export interface PostsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

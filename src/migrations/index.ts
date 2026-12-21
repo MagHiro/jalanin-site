@@ -18,6 +18,8 @@ import * as migration_20261121_055829_forms from './20261121_055829_forms';
 import * as migration_20261121_060208_footer from './20261121_060208_footer';
 import * as migration_20261121_061316_form_embed from './20261121_061316_form_embed';
 import * as migration_20261121_090532_submission_receipt from './20261121_090532_submission_receipt';
+import * as migration_20261221_011048_uat_editorial_updates from './20261221_011048_uat_editorial_updates';
+import * as migration_20261221_011047_uat_public_content from './20261221_011047_uat_public_content';
 
 export const migrations = [
   {
@@ -118,6 +120,12 @@ export const migrations = [
   {
     up: migration_20261121_090532_submission_receipt.up,
     down: migration_20261121_090532_submission_receipt.down,
-    name: '20261121_090532_submission_receipt'
+    name: '20261121_090532_submission_receipt',
   },
+  {
+    up: migration_20261221_011047_uat_public_content.up,
+    down: migration_20261221_011047_uat_public_content.down,
+    name: '20261221_011047_uat_public_content'
+  },
+  { ...migration_20261221_011048_uat_editorial_updates, name: '20261221_011048_uat_editorial_updates' },
 ];

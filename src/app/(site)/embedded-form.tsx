@@ -7,11 +7,12 @@ import { Turnstile } from './turnstile'
 export type FormState = { sent?: boolean; error?: string; field?: number }
 type Field = { label: string; type: 'text' | 'textarea' | 'email' | 'select' | 'tel'; required: boolean; width: number; options?: { label: string; value: string }[] }
 
-export function EmbeddedForm({ action, fields, label, confirmation, siteKey }: { action: (state: FormState, data: FormData) => Promise<FormState>; fields: Field[]; label: string; confirmation?: ReactNode; siteKey: string }) {
+export function EmbeddedForm({ action, fields, label, confirmation, siteKey, contact }: { action: (state: FormState, data: FormData) => Promise<FormState>; fields: Field[]; label: string; confirmation?: ReactNode; siteKey: string; contact: boolean }) {
   const [token, setToken] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [state, submit, pending] = useActionState(action, {})
   const [values, setValues] = useState<Record<number, string>>({})
+  const [consent, setConsent] = useState(false)
   const status = useRef<HTMLDivElement>(null)
   const id = useId()
   useEffect(() => {
@@ -51,6 +52,10 @@ export function EmbeddedForm({ action, fields, label, confirmation, siteKey }: {
     {state.error && <div ref={status} id={`${id}-error`} role="alert" tabIndex={-1} className="form-embed-error">{state.error}</div>}
     <Turnstile key={attempt} siteKey={siteKey} onToken={setToken} />
     <input type="hidden" name="cf-turnstile-response" value={token} />
-    <button type="submit" disabled={pending || !token}>{pending ? 'Sending…' : label}<ArrowUpRightIcon width={16} height={16} aria-hidden="true" /></button>
+    {contact && <div className="form-privacy">
+      <input id={`${id}-privacy`} type="checkbox" name="privacyConsent" value="yes" required checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+      <label htmlFor={`${id}-privacy`}>I agree that Jalanin Pte. Ltd. may collect and use my details to reply to my enquiry, as set out in the <a href="/privacy">Privacy Policy</a>.</label>
+    </div>}
+    <button type="submit" disabled={pending || !token || (contact && !consent)}>{pending ? 'Sending…' : label}<ArrowUpRightIcon width={16} height={16} aria-hidden="true" /></button>
   </form>
 }

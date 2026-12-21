@@ -11,8 +11,9 @@ import './article.css'
 
 const getPost = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const { docs: [post] } = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false })
-  return post ?? notFound()
+  const { docs: [post] } = await payload.find({ collection: 'posts', where: { slug: { equals: slug }, _status: { equals: 'published' } }, limit: 1, depth: 1, overrideAccess: false })
+  if (!post?.content) notFound()
+  return { ...post, content: post.content }
 })
 
 type Props = { params: Promise<{ slug: string }> }
@@ -27,19 +28,20 @@ export async function generateMetadata({ params }: Props) {
   const post = await getPost((await params).slug)
   const title = post.meta?.title || post.title
   const description = post.meta?.description
-  return { title, description, openGraph: { type: 'article' as const, title, description, publishedTime: post.createdAt } }
+  return { title, description, openGraph: { type: 'article' as const, title, description, publishedTime: post.publishedAt || post.createdAt } }
 }
 
 export default async function PostPage({ params }: Props) {
   const post = await getPost((await params).slug)
   const image = post.meta?.image
+  const date = post.publishedAt || post.createdAt
   const categories = (post.categories ?? []).flatMap((category) => category && typeof category === 'object' ? [category] : [])
   const words = Array.from(new Intl.Segmenter('en', { granularity: 'word' }).segment(articleText(post.content.root))).filter((part) => part.isWordLike).length
   const minutes = Math.max(1, Math.ceil(words / 220))
   const payload = await getPayload({ config })
   const { docs: morePosts } = await payload.find({
-    collection: 'posts', where: { id: { not_equals: post.id }, ...(categories.length ? { or: categories.map(({ id }) => ({ categories: { contains: id } })) } : {}) },
-    sort: ['-createdAt', '-id'], limit: 2, depth: 0, overrideAccess: false,
+    collection: 'posts', where: { id: { not_equals: post.id }, _status: { equals: 'published' }, ...(categories.length ? { or: categories.map(({ id }) => ({ categories: { contains: id } })) } : {}) },
+    sort: ['-publishedAt', '-id'], limit: 2, depth: 0, overrideAccess: false,
     select: { slug: true, title: true },
   })
   return <div className="site-frame">
@@ -49,7 +51,7 @@ export default async function PostPage({ params }: Props) {
         <header className="article-masthead">
           <div className="article-meta">
             <Link href="/posts"><span aria-hidden="true">←</span> All posts</Link>
-            <div><time dateTime={post.createdAt}>{new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.createdAt))}</time>
+            <div><time dateTime={date}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))}</time>
               {words > 0 && <span>{minutes} min read</span>}
             </div>
           </div>

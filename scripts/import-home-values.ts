@@ -4,7 +4,7 @@ import config from '../src/payload.config'
 
 const values = [
   ['Connectedness', 'Connect people and businesses with trusted networks and partners to unlock new opportunities.'],
-  ['Evolve', 'Grow together by learning, adapting, and embracing change.'],
+  ['Evolution', 'Grow together by learning, adapting, and embracing change.'],
   ['Support', 'We walk with you, offering guidance and encouragement every step of the way.'],
   ['Empowerment', 'Simplify complex global processes, making them clear and accessible for everyone.'],
   ['Integrity', 'Act with transparency and long-term trust, because your future matters.'],
@@ -20,7 +20,7 @@ async function main() {
     if (layout.some((block) => block.blockType === 'values')) return
 
     const items = await Promise.all(values.map(async ([title, description]) => {
-      const slug = title.toLowerCase()
+      const slug = title === 'Evolution' ? 'evolve' : title.toLowerCase()
       const filename = `jalanin-value-${slug}.webp`
       const { docs: [existing] } = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1 })
       if (existing) return { title, description, image: existing.id }

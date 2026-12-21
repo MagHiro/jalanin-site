@@ -4,6 +4,8 @@ import type { HeroBlock, Media } from '../../../payload-types'
 import { HeroEntry } from './hero-entry'
 import { SiteNavigation } from './site-navigation'
 import { safeLink } from './safe-link'
+import { internshipLink } from './internship-link'
+import { HeaderOffset } from './header-offset'
 
 function Icon({ type }: { type: 'phone' }) {
   const paths = {
@@ -24,13 +26,15 @@ export async function SiteHeader({ home = false }: { home?: boolean }) {
 
   return (
     <header className={`site-header${home ? '' : ' site-header-inner'}`}>
+      {!home && <HeaderOffset />}
       <a className="site-logo" href="/" aria-label="Jalanin home">{image(header.logo, 'Jalanin') || 'Jalanin'}</a>
       <SiteNavigation links={header.navigation?.flatMap((link, index) => {
-        const href = safeLink(link.href)
+        const internship = link.href === '/internship-programme' || /^internship program(?:me)?$/i.test(link.label.trim())
+        const href = internship ? internshipLink() : safeLink(link.href)
         return href ? [{
         key: link.id ?? `${link.href}-${index}`,
         href: href === '/post' ? '/posts' : !home && href.startsWith('#') ? `/${href}` : href,
-        label: link.label,
+        label: internship ? 'Internship Programme' : /^\/posts?\/?$/.test(href) ? 'Journal' : link.label,
         }] : []
       }) ?? []} />
       <div className="site-header-actions">
@@ -67,9 +71,9 @@ export function HeroSection({ block, home }: { block: HeroBlock; home: boolean }
         </span>{' '}
         <span className="site-hero-second">{block.secondLine}</span>
       </h1>
-      <div className="site-hero-actions">
-        <a className="site-pill site-pill-primary" href={safeLink(block.donate.href)}>{block.donate.label}</a>
-        <a className="site-pill" href={safeLink(block.help.href)}>{block.help.label}</a>
+      <div className={`site-hero-actions${home ? ' site-hero-actions-single' : ''}`}>
+        <a className="site-pill site-pill-primary" href={home ? '/contact-us#contact' : safeLink(block.donate.href)}>{home ? 'Connect with us' : block.donate.label}</a>
+        {!home && <a className="site-pill" href={safeLink(block.help.href)}>{block.help.label}</a>}
       </div>
       {!!partners?.length && <div className="site-hero-footer">
         {moving ? (

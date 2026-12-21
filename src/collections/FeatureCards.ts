@@ -12,7 +12,7 @@ export const FeatureCards: Block = {
     {
       name: 'cards', type: 'array', minRows: 3, maxRows: 6, required: true,
       fields: [
-        { name: 'icon', type: 'select', required: true, defaultValue: 'support', options: ['donation', 'support', 'volunteer'] },
+        { name: 'icon', type: 'select', required: true, defaultValue: 'support', options: ['donation', 'support', 'volunteer', 'briefcase', 'calendar', 'graduation', 'passport'] },
         { name: 'iconImage', type: 'upload', relationTo: 'media' },
         { name: 'title', type: 'text', required: true },
         { name: 'description', type: 'textarea', required: true },

@@ -6,7 +6,7 @@ export const footerDefaults = {
   tagline: 'Menjadi Bagian Dari Dunia',
   contactLabel: 'Connect with us',
   contactEmail: 'business@jalanin.com',
-  navigation: [{ label: 'Home', href: '/' }, { label: 'Blogs', href: '/posts' }],
+  navigation: [{ label: 'Home', href: '/' }, { label: 'Journal', href: '/posts' }],
 }
 
 export const Footer: GlobalConfig = {

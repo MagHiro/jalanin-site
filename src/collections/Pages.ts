@@ -38,7 +38,7 @@ const layoutField: BlocksField = {
       slug: 'latestPosts',
       interfaceName: 'LatestPostsBlock',
       labels: { singular: 'Latest Posts', plural: 'Latest Posts' },
-      fields: [{ name: 'heading', type: 'text', required: true, defaultValue: 'Latest posts' }],
+      fields: [{ name: 'heading', type: 'text', required: true, defaultValue: 'From the Journal' }],
     },
     {
       slug: 'richText',
