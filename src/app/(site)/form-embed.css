@@ -19,9 +19,10 @@
 .form-turnstile { margin-top: 22px; }
 .form-turnstile p { margin-bottom: 0; }
 .embedded-form[aria-busy='false'] button:disabled { opacity: .72; cursor: not-allowed; }
-.embedded-form button { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; min-height: 54px; margin-top: 26px; padding: 10px 20px; border: 0; border-radius: 12px; background: #1c438f; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-.embedded-form button:hover { background: #254580; }
-.embedded-form button:disabled { cursor: wait; }
+.embedded-form button[type='submit'] { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; min-height: 54px; margin-top: 26px; padding: 10px 20px; border: 0; border-radius: 12px; background: #1c438f; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.embedded-form button[type='submit']:hover { background: #254580; }
+.embedded-form button[type='submit']:disabled { cursor: wait; }
+.form-turnstile-retry { margin-top: 8px; padding: 6px 0; border: 0; background: transparent; color: #1c438f; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .form-embed :is(a,input,textarea,select,button):focus-visible { outline: 2px solid #245bc5; outline-offset: 3px; }
 .form-embed .form-embed-intro a:focus-visible { outline-color: #b9d5ff; }
 .form-embed-error { margin-top: 18px; color: #9b2639; }
