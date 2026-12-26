@@ -30,7 +30,10 @@ const layoutField: BlocksField = {
         { name: 'items', type: 'array', required: true, minRows: 1, fields: [
           { name: 'title', type: 'text', required: true },
           { name: 'description', type: 'textarea', required: true },
-          { name: 'image', type: 'upload', relationTo: 'media' },
+          {
+            name: 'image', type: 'upload', relationTo: 'media',
+            admin: { description: 'Target aspect ratio: 16:10 (width to height). The image is cropped to fill the panel, which can be taller on desktop.' },
+          },
         ] },
       ],
     },
@@ -48,7 +51,10 @@ const layoutField: BlocksField = {
     {
       slug: 'image',
       fields: [
-        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        {
+          name: 'image', type: 'upload', relationTo: 'media', required: true,
+          admin: { description: 'No fixed aspect ratio. The image keeps its original proportions without cropping.' },
+        },
         { name: 'caption', type: 'text' },
       ],
     },
