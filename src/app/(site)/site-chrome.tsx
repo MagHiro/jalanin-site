@@ -84,10 +84,10 @@ export function HeroSection({ block, home }: { block: HeroBlock; home: boolean }
         </span>{' '}
         <span className="site-hero-second">{block.secondLine}</span>
       </h1>
-      <div className={`site-hero-actions${home ? ' site-hero-actions-single' : ''}`}>
-        <a className="site-pill site-pill-primary" href={home ? '/contact-us#contact' : safeLink(block.donate.href)}>{home ? 'Connect with us' : block.donate.label}</a>
-        {!home && <a className="site-pill" href={safeLink(block.help.href)}>{block.help.label}</a>}
-      </div>
+      {!home && <div className="site-hero-actions">
+        <a className="site-pill site-pill-primary" href={safeLink(block.donate.href)}>{block.donate.label}</a>
+        <a className="site-pill" href={safeLink(block.help.href)}>{block.help.label}</a>
+      </div>}
       {!!partners?.length && <div className="site-hero-footer">
         {moving ? (
           <div className="site-partners-carousel">
