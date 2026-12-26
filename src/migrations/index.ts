@@ -21,6 +21,7 @@ import * as migration_20261121_090532_submission_receipt from './20261121_090532
 import * as migration_20261221_011048_uat_editorial_updates from './20261221_011048_uat_editorial_updates';
 import * as migration_20261221_011047_uat_public_content from './20261221_011047_uat_public_content';
 import * as migration_20261221_011049_hold_proposed_services_copy from './20261221_011049_hold_proposed_services_copy';
+import * as migration_20261226_002828_smtp_configuration from './20261226_002828_smtp_configuration';
 
 export const migrations = [
   {
@@ -130,4 +131,5 @@ export const migrations = [
   },
   { ...migration_20261221_011048_uat_editorial_updates, name: '20261221_011048_uat_editorial_updates' },
   { ...migration_20261221_011049_hold_proposed_services_copy, name: '20261221_011049_hold_proposed_services_copy' },
+  { ...migration_20261226_002828_smtp_configuration, name: '20261226_002828_smtp_configuration' },
 ];

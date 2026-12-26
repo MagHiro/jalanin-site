@@ -11,6 +11,8 @@ import { Footer } from './globals/Footer'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { SmtpSettings } from './collections/SmtpSettings'
+import { payloadSmtp } from './lib/email/payload-smtp'
 
 const local = process.env.NODE_ENV === 'development'
 const src = path.resolve('src')
@@ -23,7 +25,8 @@ export default buildConfig({
     tokenExpiration: 3600,
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
-  }, fields: [] }, Posts, Categories, Pages, Media],
+  }, fields: [] }, Posts, Categories, Pages, Media, SmtpSettings],
+  email: payloadSmtp,
   upload: { limits: { fileSize: 10 * 1024 * 1024 }, abortOnLimit: true },
   globals: [Header, Footer],
   plugins: [

@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 import { linkFields } from '../collections/linkFields'
 
 export const footerDefaults = {
+  kicker: 'Your next chapter',
   heading: "Let's get started on something great",
   tagline: 'Menjadi Bagian Dari Dunia',
   contactLabel: 'Connect with us',
@@ -14,6 +15,7 @@ export const Footer: GlobalConfig = {
   label: 'Footer',
   access: { read: () => true },
   fields: [
+    { name: 'kicker', type: 'text', label: 'Text above the heading', defaultValue: footerDefaults.kicker },
     { name: 'heading', type: 'text', required: true, defaultValue: footerDefaults.heading },
     { name: 'tagline', type: 'text', required: true, defaultValue: footerDefaults.tagline },
     { name: 'logo', type: 'upload', relationTo: 'media', admin: { description: 'Uses the Header logo when left blank.' } },
