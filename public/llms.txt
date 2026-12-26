@@ -1,10 +1,12 @@
 # Jalanin
 
-> Jalanin’s main website describes its services and provides a contact form.
+> Jalanin Pte. Ltd. is a Singapore company that helps students gain international experience through internships and immersion programmes and works with schools and businesses on partnerships across Southeast Asia.
 
 ## Website
 
-- [Home and services](https://jalanin.com/): About Jalanin and its services.
+- [Home](https://jalanin.com/): About Jalanin, its work and its partners.
+- [Services](https://jalanin.com/#services): Overview of Jalanin's four services.
 - [Contact us](https://jalanin.com/contact-us): Send a business enquiry.
 - [Privacy policy](https://jalanin.com/privacy): How Jalanin handles personal information.
-- [Internship Programme](https://internship.jalanin.com/): Information for students and programme partners.
+- [Internship Programme](https://internship.jalanin.com/): Application guidance and FAQs for students and programme partners.
+- [Internship opportunities](https://internship.jalanin.com/opportunities): Directory of currently published placements.

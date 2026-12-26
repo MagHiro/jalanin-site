@@ -1,6 +1,6 @@
 import { SiteHeader } from '../site-chrome'
 
-export const metadata = { title: 'Terms of Service' }
+export const metadata = { title: 'Terms of Service', robots: { index: false, follow: true } }
 export const dynamic = 'force-dynamic'
 
 export default function TermsPage() {

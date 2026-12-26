@@ -4,10 +4,21 @@ import { getPayload } from 'payload'
 import { notFound } from 'next/navigation'
 import { getPosts, PostCards } from '../post-feed'
 import { SiteHeader } from '../site-chrome'
+import { publicMetadata } from '../../../lib/seo'
 
-export const metadata = { title: 'The Jalanin Journal' }
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
-export default async function PostsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export async function generateMetadata({ searchParams }: Props) {
+  const { page, category, q, period, sort } = await searchParams
+  const variant = Boolean(category || q || period || (sort && sort !== 'newest') || (page && page !== '1'))
+  const index = !variant && (await getPosts(1)).totalDocs > 0
+  return {
+    ...publicMetadata('/posts', 'The Jalanin Journal', 'Read stories and updates from Jalanin about international internships, immersion programmes and partnerships.'),
+    robots: { index, follow: true },
+  }
+}
+
+export default async function PostsPage({ searchParams }: Props) {
   const { page, category, q, period: rawPeriod, sort: rawSort } = await searchParams
   const query = typeof q === 'string' ? q.trim().slice(0, 120) : ''
   const period = rawPeriod === '30' || rawPeriod === '365' ? rawPeriod : ''

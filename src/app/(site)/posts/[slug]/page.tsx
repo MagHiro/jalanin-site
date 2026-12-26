@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
+import { postPath, publicMetadata } from '../../../../lib/seo'
 import { SiteHeader } from '../../site-chrome'
 import { GrowthStoryMotion } from '../../growth-story-motion'
 import '../../posts.css'
@@ -26,9 +27,11 @@ function articleText(node: unknown): string {
 
 export async function generateMetadata({ params }: Props) {
   const post = await getPost((await params).slug)
-  const title = post.meta?.title || post.title
-  const description = post.meta?.description
-  return { title, description, openGraph: { type: 'article' as const, title, description, publishedTime: post.publishedAt || post.createdAt } }
+  const image = post.meta?.image
+  const excerpt = articleText(post.content.root).replace(/\s+/g, ' ').trim()
+  const description = post.meta?.description?.trim() || (excerpt.length > 160 ? `${excerpt.slice(0, 157).trimEnd()}…` : excerpt)
+  const metadata = publicMetadata(postPath(post.slug), post.meta?.title?.trim() || `${post.title} | Jalanin`, description, typeof image === 'object' ? image : undefined)
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const, publishedTime: post.publishedAt || post.createdAt } }
 }
 
 export default async function PostPage({ params }: Props) {

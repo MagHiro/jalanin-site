@@ -1,6 +1,7 @@
 import { SiteHeader } from '../site-chrome'
+import { publicMetadata } from '../../../lib/seo'
 
-export const metadata = { title: 'Privacy Policy', description: 'How Jalanin Pte. Ltd. handles your personal data.' }
+export const metadata = publicMetadata('/privacy', 'Privacy Policy | Jalanin', 'How Jalanin Pte. Ltd. handles your personal data.')
 export const dynamic = 'force-dynamic'
 
 export default function PrivacyPage() {

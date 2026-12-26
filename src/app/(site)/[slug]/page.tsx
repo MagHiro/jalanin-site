@@ -12,6 +12,7 @@ import { FeatureCardsSection } from '../feature-cards'
 import { GrowthStorySection } from '../growth-story'
 import { LatestPostsSection } from '../post-feed'
 import { FormEmbed } from '../form-embed'
+import { pagePath, publicMetadata, siteDescription } from '../../../lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -29,10 +30,15 @@ const getPage = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPage((await params).slug)
-  return {
-    title: page.meta?.title || page.slug,
-    description: page.meta?.description,
-  }
+  const hero = page.layout?.find((block) => block.blockType === 'hero')
+  const form = page.layout?.find((block) => block.blockType === 'formEmbed')
+  const image = page.meta?.image
+  return publicMetadata(
+    pagePath(page.slug),
+    page.meta?.title?.trim() || (page.slug === 'home' ? 'Jalanin | Internships, Immersion Programmes and Partnerships' : `${page.title} | Jalanin`),
+    page.meta?.description?.trim() || (page.slug === 'home' ? siteDescription : form?.description?.trim() || undefined),
+    typeof image === 'object' && image?.url ? image : typeof hero?.image === 'object' ? hero.image : undefined,
+  )
 }
 
 export default async function PublicPage({ params }: Props) {
