@@ -1,14 +1,13 @@
 .growth-story {
-  background: #10234c;
+  background: radial-gradient(ellipse at top right, #203f79, transparent 65%), #142755;
   color: #f5f9ff;
-  padding: clamp(52px, 8vw, 120px) var(--gutter);
+  padding: var(--section-space) var(--gutter);
 }
 
 .growth-story-inner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(12px, 1.8vw, 26px);
-  row-gap: clamp(24px, 4.5vw, 68px);
+  gap: var(--heading-gap) var(--grid-gap);
   max-width: var(--content-max);
   margin-inline: auto;
 }
@@ -20,26 +19,21 @@
 }
 
 .growth-story h2 {
-  margin: 0;
   max-width: 13ch;
-  font-size: clamp(36px, 5.4vw, 82px);
-  line-height: .98;
-  letter-spacing: -.065em;
-  font-weight: 800;
 }
 
 .growth-story p {
   max-width: 43ch;
   margin: 24px 0 0;
   color: #cedcf4;
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: var(--body-size);
   line-height: 1.6;
 }
 
 .growth-story-photo {
   align-self: start;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--panel-radius);
   background: #203960;
 }
 

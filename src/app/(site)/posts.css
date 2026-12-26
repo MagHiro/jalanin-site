@@ -25,20 +25,18 @@
 @media (max-width: 950px) { .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 530px) { .post-grid { grid-template-columns: 1fr; } .post-grid > :first-child { grid-column: auto; } }
 
-.post-section-editorial { background: #f5f9ff; }
-.post-section-editorial .post-heading { align-items: center; border-bottom: 1px solid var(--line); padding-bottom: clamp(16px, 2.5vw, 32px); }
-.post-section-editorial .post-heading h2 { font-size: clamp(44px, 6.5vw, 96px); font-weight: 780; letter-spacing: -.06em; }
-.post-section-editorial .post-heading a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding-inline: 18px; border-radius: 999px; background: #142755; color: #fff; text-decoration: none; }
-.post-section-editorial .post-heading a:hover { background: #245bc5; }
-.post-grid-editorial { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.2vw, 50px); }
+.post-section-editorial { padding-block: var(--section-space); background: #f5f9ff; }
+.post-section-editorial .post-heading { margin-bottom: var(--heading-gap); }
+.post-grid-editorial { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--heading-gap) var(--grid-gap); }
 .post-grid-editorial > :first-child { grid-column: auto; }
 .post-grid-editorial > li .post-card { background: none; color: inherit; border-radius: 0; overflow: visible; }
-.post-grid-editorial .post-card-media { border-radius: 18px; aspect-ratio: 4 / 3; background: #dce9ff; }
+.post-grid-editorial .post-card-media { border-radius: var(--panel-radius); aspect-ratio: 4 / 3; background: #dce9ff; }
 .post-grid-editorial .post-card-copy { position: relative; padding: 14px 0 0; }
-.post-grid-editorial time { color: #43567a; font-variant-numeric: tabular-nums; }
+.post-grid-editorial time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.post-grid-editorial .post-card-category { color: #245bc5; margin-bottom: 4px; }
 .post-grid-editorial h3 { font-size: clamp(21px, 2.1vw, 32px); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; margin: 8px 0; text-wrap: pretty; }
 .post-grid-editorial p { max-width: 48ch; margin: 4px 0 0; color: #43567a; line-height: 1.55; }
-.post-grid-editorial .post-read-more { margin-top: 12px; }
+.post-grid-editorial .post-read-more { padding-top: 12px; color: #245bc5; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .post-grid-editorial img { transition: transform 450ms ease; }
   .post-grid-editorial .post-card:hover img { transform: scale(1.04); }

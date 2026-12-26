@@ -43,7 +43,7 @@ export default async function PublicPage({ params }: Props) {
   const contactIndex = contact ? page.layout?.findIndex((block) => block.blockType === 'formEmbed') : -1
 
   return (
-    <div className={`site-frame${page.layout?.[0]?.blockType === 'hero' ? ' site-frame-hero' : ''}`}>
+    <div className="site-frame">
     {!home && <SiteHeader />}
     <main>
       <div className={page.layout?.[0]?.blockType === 'hero' ? 'site-first-screen' : undefined}>
@@ -71,7 +71,7 @@ export default async function PublicPage({ params }: Props) {
               block.blockType === 'richText' ? <RichText data={block.content} /> :
               typeof block.image === 'object' && block.image?.url && (
                 <figure>
-                  <img src={block.image.url} alt={block.image.alt ?? ''} style={{ maxWidth: '100%', height: 'auto' }} />
+                  <img src={block.image.url} alt={block.image.alt ?? ''} width={block.image.width ?? undefined} height={block.image.height ?? undefined} loading={index === 0 ? 'eager' : 'lazy'} />
                   {block.caption && <figcaption>{block.caption}</figcaption>}
                 </figure>
               )}
