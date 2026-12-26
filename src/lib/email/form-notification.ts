@@ -1,16 +1,15 @@
 import type { CollectionAfterChangeHook } from 'payload'
 import type { FormSubmission } from '../../../payload-types'
 import { loadNotificationRecipient } from './smtp-settings-store'
+import { details, esc, layout } from './layout'
 
 export function formNotification(title: string, id: number, fields: FormSubmission['submissionData']) {
+  const rows: [string, string][] = (fields ?? []).map(({ field, value }) => [field, value || '—'])
+  const intro = `A new submission was received for ${title}.`
   return {
     subject: `New website form submission — ${title.replace(/[\r\n]+/g, ' ')}`,
-    text: [
-      `A new submission was received for ${title}.`,
-      `Submission reference: ${id}`,
-      '',
-      ...(fields ?? []).map(({ field, value }) => `${field}: ${value || '—'}`),
-    ].join('\n'),
+    ...layout('New form submission', `<p>${esc(intro)}<br>Submission reference: <strong>${id}</strong></p>${details(rows)}`,
+      [intro, `Submission reference: ${id}`, '', ...rows.map(([field, value]) => `${field}: ${value}`)].join('\n'), 'Website notifications'),
   }
 }
 

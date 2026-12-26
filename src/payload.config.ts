@@ -14,6 +14,7 @@ import { Posts } from './collections/Posts'
 import { SmtpSettings } from './collections/SmtpSettings'
 import { payloadSmtp } from './lib/email/payload-smtp'
 import { notifyFormSubmission } from './lib/email/form-notification'
+import { adminReset, resetSubject } from './lib/email/admin-reset'
 
 const local = process.env.NODE_ENV === 'development'
 const src = path.resolve('src')
@@ -23,6 +24,11 @@ export default buildConfig({
   admin: { user: 'users', importMap: { baseDir: src } },
   collections: [{ slug: 'users', auth: {
     cookies: { secure: !local, sameSite: 'Lax' },
+    forgotPassword: {
+      expiration: 3600000,
+      generateEmailSubject: () => resetSubject,
+      generateEmailHTML: (args) => adminReset(args?.token ?? '').html,
+    },
     tokenExpiration: 3600,
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
