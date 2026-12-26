@@ -1,4 +1,5 @@
 import config from '@payload-config'
+import Image from 'next/image'
 import { getPayload } from 'payload'
 import type { HeroBlock, Media } from '../../../payload-types'
 import { HeroEntry } from './hero-entry'
@@ -23,11 +24,23 @@ export async function SiteHeader({ home = false }: { home?: boolean }) {
   const payload = await getPayload({ config })
   const header = await payload.findGlobal({ slug: 'header', depth: 1, overrideAccess: false })
   if (!header.id) return null
+  const logo = typeof header.logo === 'object' ? header.logo : null
 
   return (
     <header className={`site-header${home ? '' : ' site-header-inner'}`}>
       {!home && <HeaderOffset />}
-      <a className="site-logo" href="/" aria-label="Jalanin home">{image(header.logo, 'Jalanin') || 'Jalanin'}</a>
+      <a className="site-logo" href="/" aria-label="Jalanin home">
+        {logo?.url && logo.width && logo.height ? <Image
+          src={logo.url}
+          alt={logo.alt || 'Jalanin'}
+          width={logo.width}
+          height={logo.height}
+          sizes="(max-width: 800px) 132px, 168px"
+          quality={100}
+          loading="eager"
+          unoptimized={!logo.url.startsWith('/api/media/file/')}
+        /> : image(logo, 'Jalanin') || 'Jalanin'}
+      </a>
       <SiteNavigation links={header.navigation?.flatMap((link, index) => {
         const internship = link.href === '/internship-programme' || /^internship program(?:me)?$/i.test(link.label.trim())
         const href = internship ? internshipLink() : safeLink(link.href)
