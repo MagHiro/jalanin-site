@@ -5,6 +5,7 @@ import { headers } from 'next/headers'
 import type { Form, FormEmbedBlock } from '../../../payload-types'
 import { EmbeddedForm, type FormState } from './embedded-form'
 import { GrowthStoryMotion } from './growth-story-motion'
+import { EnvelopeIcon } from '@heroicons/react/24/outline'
 import { footerDefaults } from '../../globals/Footer'
 import { countryOptions } from '../../collections/country-options'
 import { digest, formOrigin, uniqueText, verifyTurnstile } from './form-security'
@@ -93,7 +94,7 @@ export async function FormEmbed({ block, primary, contact }: { block: FormEmbedB
       <header className="form-embed-intro" data-story-reveal="copy">
         <Heading>{block.heading}</Heading>
         {block.description && <p>{block.description}</p>}
-        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <a href={`mailto:${contactEmail}`}><EnvelopeIcon width={22} height={22} aria-hidden="true" />{contactEmail}</a>
         <svg className="form-embed-illustration" aria-hidden="true" viewBox="0 0 320 170" fill="none">
           <path d="M-8 147C48 147 102 169 148 140S188 71 214 61" stroke="currentColor" strokeDasharray="4 7" />
           <circle cx="84" cy="124" r="3" fill="currentColor" />

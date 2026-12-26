@@ -9,7 +9,7 @@
   --muted: #40577e;
 }
 .site-first-screen { background: linear-gradient(#f5f9ff, #e1edff 78%, #edf5ff); }
-.feature-cards h2, .growth-story h2, .values-intro h2, .post-section-editorial .post-heading h2, .form-embed-intro :is(h1, h2), .site-content-block h2 {
+.post-masthead h1, .feature-cards h2, .growth-story h2, .values-intro h2, .post-section-editorial .post-heading h2, .form-embed-intro :is(h1, h2), .site-content-block h2 {
   margin: 0;
   font-size: clamp(2.125rem, 5.2cqw, 4.75rem);
   font-weight: 800;
@@ -18,6 +18,23 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+.post-masthead .post-filters, .form-embed-inner {
+  --panel-inset: clamp(12px, 1.5cqw, 24px);
+  --panel-padding: clamp(20px, 3.2cqw, 48px);
+  padding: var(--panel-inset);
+  border-radius: calc(var(--panel-radius) + var(--panel-inset));
+  background: radial-gradient(ellipse at 5% 100%, #294f96, transparent 68%), #142755;
+  box-shadow: 0 16px 44px rgb(20 39 85 / 10%);
+}
+.site-frame :is(.post-filters, .embedded-form) :is(input:not([type='checkbox']), textarea, select) {
+  min-height: 50px;
+  border: 1px solid #c7d6ec;
+  background-color: #f5f9ff;
+  color: #142755;
+  font-size: 1rem;
+  font-weight: 450;
+}
+.site-frame :is(.post-filters, .embedded-form) :is(input, textarea, select):focus-visible { background-color: white; border-color: #245bc5; }
 .site-frame main :is(a, button):focus-visible { outline: 3px solid #245bc5; outline-offset: 4px; }
 .site-header, .site-hero { padding-inline: var(--gutter); }
 .feature-cards { background: linear-gradient(#edf5ff, #f5f9ff 65%); padding: var(--section-space) var(--gutter); }
