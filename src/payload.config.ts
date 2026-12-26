@@ -13,6 +13,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { SmtpSettings } from './collections/SmtpSettings'
 import { payloadSmtp } from './lib/email/payload-smtp'
+import { notifyFormSubmission } from './lib/email/form-notification'
 
 const local = process.env.NODE_ENV === 'development'
 const src = path.resolve('src')
@@ -35,6 +36,7 @@ export default buildConfig({
       formOverrides: { access: { read: ({ req }) => Boolean(req.user) } },
       formSubmissionOverrides: {
         access: { create: () => false },
+        hooks: { afterChange: [notifyFormSubmission] },
         fields: ({ defaultFields }) => [...defaultFields, {
           name: 'receiptKey', type: 'text', unique: true, hidden: true,
         }],

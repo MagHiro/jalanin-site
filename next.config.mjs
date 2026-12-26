@@ -15,4 +15,7 @@ export default withPayload({
   async redirects() {
     return [{ source: '/home', destination: '/', permanent: true }]
   },
+  async rewrites() {
+    return [{ source: '/llm.txt', destination: '/llms.txt' }]
+  },
 })

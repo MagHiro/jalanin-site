@@ -14,7 +14,9 @@ export function publicSettings(settings: SmtpSettings | null) {
   return { mode, from, host, port, tls, user, hasPassword: !!settings.password };
 }
 
-export function seal(value: unknown, purpose: "settings" | "oauth") {
+type SealPurpose = "settings" | "oauth" | "notification-recipient";
+
+export function seal(value: unknown, purpose: SealPurpose) {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", encryptionKey(), iv);
   cipher.setAAD(Buffer.from(purpose));
@@ -22,7 +24,7 @@ export function seal(value: unknown, purpose: "settings" | "oauth") {
   return Buffer.concat([iv, cipher.getAuthTag(), data]).toString("base64url");
 }
 
-export function unseal<T>(value: string, purpose: "settings" | "oauth"): T {
+export function unseal<T>(value: string, purpose: SealPurpose): T {
   const data = Buffer.from(value, "base64url");
   const decipher = createDecipheriv("aes-256-gcm", encryptionKey(), data.subarray(0, 12));
   decipher.setAAD(Buffer.from(purpose));

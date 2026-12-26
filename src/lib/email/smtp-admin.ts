@@ -1,7 +1,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import { smtpAdminRoutes } from './smtp-admin-routes'
-import { loadSmtpSettings, saveSmtpSettings } from './smtp-settings-store'
+import { loadNotificationRecipient, loadSmtpSettings, saveNotificationRecipient, saveSmtpSettings } from './smtp-settings-store'
 
 export const smtpAdmin = smtpAdminRoutes({
   async admin(request) {
@@ -11,6 +11,8 @@ export const smtpAdmin = smtpAdminRoutes({
   },
   load: async () => loadSmtpSettings(await getPayload({ config })),
   save: async (settings) => saveSmtpSettings(await getPayload({ config }), settings),
+  loadRecipient: async () => loadNotificationRecipient(await getPayload({ config })),
+  saveRecipient: async (email) => saveNotificationRecipient(await getPayload({ config }), email),
   siteUrl: () => process.env.PUBLIC_SITE_ORIGIN,
   adminPath: '/admin/collections/smtp-settings',
 })

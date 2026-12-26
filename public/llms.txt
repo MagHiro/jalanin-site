@@ -1,0 +1,10 @@
+# Jalanin
+
+> Jalanin’s main website describes its services and provides a contact form.
+
+## Website
+
+- [Home and services](https://jalanin.com/): About Jalanin and its services.
+- [Contact us](https://jalanin.com/contact-us): Send a business enquiry.
+- [Privacy policy](https://jalanin.com/privacy): How Jalanin handles personal information.
+- [Internship Programme](https://internship.jalanin.com/): Information for students and programme partners.
