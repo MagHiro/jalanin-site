@@ -48,7 +48,7 @@ export default async function PostPage({ params }: Props) {
     <SiteHeader />
     <main className="article-page">
       <article className="article-layout">
-        <header className="article-masthead">
+        <header className="article-intro article-masthead">
           <div className="article-meta">
             <Link href="/posts"><span aria-hidden="true">←</span> All posts</Link>
             <div><time dateTime={date}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date))}</time>
@@ -58,10 +58,10 @@ export default async function PostPage({ params }: Props) {
           {categories.length > 0 && <ul className="article-topics" aria-label="Categories">{categories.map(({ id, title, slug }) => <li key={id}><Link href={`/posts?category=${encodeURIComponent(slug)}`}>{title}</Link></li>)}</ul>}
           <h1>{post.title}</h1>
           {post.meta?.description && <p className="article-deck">{post.meta.description}</p>}
-        </header>
         {typeof image === 'object' && image?.url && <figure className="article-cover">
           <img src={image.url} alt={image.alt ?? ''} width={image.width ?? undefined} height={image.height ?? undefined} fetchPriority="high" />
         </figure>}
+        </header>
         <div className="article-prose"><RichText data={post.content} /></div>
       </article>
       {morePosts.length > 0 && <GrowthStoryMotion className="article-more">
